@@ -1,0 +1,3020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>مقياس التقدير لمايكل بست للكشف عن حالات صعوبات التعلم</title>
+
+    <style>
+        /* =========================================================
+           1. DESIGN TOKENS & 100% STATIC MEDICAL PALETTE
+           (Zero @keyframes, zero animations, zero transform scales)
+           ========================================================= */
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F1F5F9;
+            --border-soft: #E2E8F0;
+            --border-strong: #CBD5E1;
+
+            --primary: #1E40AF;
+            --primary-dark: #1E3A8A;
+            --primary-light: #EFF6FF;
+            --primary-border: #BFDBFE;
+
+            --teal: #0F766E;
+            --teal-light: #F0FDFA;
+            --teal-border: #99F6E4;
+
+            --text-main: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+
+            /* Logical Score Palette (1 = Lowest/Difficulty, 5 = Highest/Strength) */
+            --sc-1: #DC2626;
+            --sc-1-bg: #FEF2F2;
+            --sc-1-bd: #FECACA;
+
+            --sc-2: #D97706;
+            --sc-2-bg: #FFFBEB;
+            --sc-2-bd: #FDE68A;
+
+            --sc-3: #2563EB;
+            --sc-3-bg: #EFF6FF;
+            --sc-3-bd: #BFDBFE;
+
+            --sc-4: #059669;
+            --sc-4-bg: #ECFDF5;
+            --sc-4-bd: #A7F3D0;
+
+            --sc-5: #047857;
+            --sc-5-bg: #ECFDF5;
+            --sc-5-bd: #6EE7B7;
+
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        /* Strict Reset & Anti-Horizontal-Scroll */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: var(--safe-bottom);
+        }
+
+        /* Prevent iOS Safari zoom on focus */
+        input, select, textarea {
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .print-only {
+            display: none;
+        }
+
+        /* =========================================================
+           2. TOP SALAWAT STRIP, HEADER & 3-STEP STATIC STEPPER
+           ========================================================= */
+        .salawat-strip {
+            background: var(--teal-light);
+            border-bottom: 1px solid var(--teal-border);
+            width: 100%;
+            padding: 6px 14px;
+            padding-top: calc(6px + var(--safe-top));
+        }
+
+        .salawat-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--teal);
+        }
+
+        .salawat-btn {
+            min-height: 30px;
+            padding: 2px 10px;
+            border-radius: 99px;
+            background: #FFFFFF;
+            border: 1px solid var(--teal-border);
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .salawat-num {
+            background: var(--teal);
+            color: #FFFFFF;
+            padding: 0 7px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .app-header {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border-soft);
+            width: 100%;
+        }
+
+        .header-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+
+        .brand-credit {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--teal);
+            margin-top: 1px;
+        }
+
+        .saved-trigger {
+            min-height: 42px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .saved-badge {
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 99px;
+        }
+
+        .stepper-bar {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border-soft);
+            width: 100%;
+        }
+
+        .stepper-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 8px 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .step-btn {
+            min-height: 44px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+        }
+
+        .step-btn.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--border-soft);
+            color: var(--text-body);
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-btn.active .step-num {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        /* =========================================================
+           3. LAYOUT, CARDS, BUTTONS & TABLES
+           ========================================================= */
+        .app-main {
+            flex: 1;
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 20px 16px 32px;
+        }
+
+        .stack-lg {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .stack-md {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--primary);
+            padding-right: 10px;
+            border-right: 4px solid var(--primary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .sub-note {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            min-height: 44px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 1px solid transparent;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .btn-teal {
+            background: var(--teal);
+            color: #FFFFFF;
+        }
+
+        .btn-outline {
+            background: #FFFFFF;
+            color: var(--text-main);
+            border-color: var(--border-strong);
+        }
+
+        .btn-soft {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border-color: var(--border-soft);
+        }
+
+        .btn-danger-outline {
+            background: #FFFFFF;
+            color: var(--sc-1);
+            border-color: var(--sc-1-bd);
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .actions-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .clinical-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            text-align: center;
+        }
+
+        .clinical-table th,
+        .clinical-table td {
+            padding: 8px 9px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .clinical-table th {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .text-right {
+            text-align: right !important;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .badge-danger {
+            background: var(--sc-1-bg);
+            color: var(--sc-1);
+            border-color: var(--sc-1-bd);
+        }
+
+        .badge-warn {
+            background: var(--sc-2-bg);
+            color: var(--sc-2);
+            border-color: var(--sc-2-bd);
+        }
+
+        .badge-info {
+            background: var(--sc-3-bg);
+            color: var(--sc-3);
+            border-color: var(--sc-3-bd);
+        }
+
+        .badge-ok {
+            background: var(--sc-4-bg);
+            color: var(--sc-4);
+            border-color: var(--sc-4-bd);
+        }
+
+        /* =========================================================
+           4. STEP 1: INTRO SVG, FORM & SCALE OVERVIEW
+           ========================================================= */
+        .intro-banner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            margin-bottom: 18px;
+        }
+
+        .intro-banner h2 {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .intro-banner p {
+            font-size: 13px;
+            color: var(--text-body);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-body);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 44px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: #FFFFFF;
+            color: var(--text-main);
+            font-weight: 600;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            line-height: 1.65;
+            padding: 10px 12px;
+        }
+
+        .gender-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .gender-btn {
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-body);
+        }
+
+        .gender-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .overview-box {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 12.5px;
+        }
+
+        .overview-box h3 {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .scale-legend-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .legend-pill {
+            border-radius: 8px;
+            padding: 8px 6px;
+            text-align: center;
+            border: 1px solid var(--border-soft);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .legend-num {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        /* =========================================================
+           5. STEP 2: STICKY BAR, 5 DIMENSION TABS & 24 ITEMS
+           ========================================================= */
+        .sticky-step2-bar {
+            position: sticky;
+            top: 0;
+            z-index: 25;
+            background: #FFFFFF;
+            border: 1px solid var(--primary-border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            width: 100%;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background: var(--bg-subtle);
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--teal);
+            border-radius: 99px;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            padding: 3px;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            gap: 4px;
+        }
+
+        .mode-tab {
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .mode-tab.active {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .dim-tabs-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .dim-tab-btn {
+            min-height: 44px;
+            padding: 6px 6px;
+            border-radius: 9px;
+            border: 1px solid var(--border-soft);
+            background: var(--bg-page);
+            color: var(--text-body);
+            font-size: 11.5px;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            text-align: center;
+        }
+
+        .dim-tab-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .dim-tab-btn.done:not(.active) {
+            background: var(--sc-4-bg);
+            border-color: var(--sc-4-bd);
+            color: var(--sc-4);
+        }
+
+        .index-grid-24 {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 5px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .idx-btn {
+            height: 34px;
+            border-radius: 7px;
+            border: 1px solid var(--border-soft);
+            background: #FFFFFF;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-body);
+        }
+
+        .idx-btn.answered {
+            background: var(--teal-light);
+            border-color: var(--teal-border);
+            color: var(--teal);
+        }
+
+        .idx-btn.current {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .dim-header-banner {
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .item-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .item-num-tag {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .item-skill-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .opt-card {
+            width: 100%;
+            min-height: 46px;
+            text-align: right;
+            padding: 10px 13px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-soft);
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .opt-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            font-size: 13.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .opt-text {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Semantic Selected Option Styles (1 to 5) */
+        .opt-card.sel-1 { border-color: var(--sc-1); background: var(--sc-1-bg); }
+        .opt-card.sel-1 .opt-num { background: var(--sc-1); color: #FFFFFF; }
+
+        .opt-card.sel-2 { border-color: var(--sc-2); background: var(--sc-2-bg); }
+        .opt-card.sel-2 .opt-num { background: var(--sc-2); color: #FFFFFF; }
+
+        .opt-card.sel-3 { border-color: var(--sc-3); background: var(--sc-3-bg); }
+        .opt-card.sel-3 .opt-num { background: var(--sc-3); color: #FFFFFF; }
+
+        .opt-card.sel-4 { border-color: var(--sc-4); background: var(--sc-4-bg); }
+        .opt-card.sel-4 .opt-num { background: var(--sc-4); color: #FFFFFF; }
+
+        .opt-card.sel-5 { border-color: var(--sc-5); background: var(--sc-5-bg); }
+        .opt-card.sel-5 .opt-num { background: var(--sc-5); color: #FFFFFF; }
+
+        .missing-banner {
+            background: var(--sc-2-bg);
+            border: 1.5px solid var(--sc-2);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #92400E;
+        }
+
+        /* =========================================================
+           6. STEP 3: REPORT, OFFICIAL SCORE SHEET & PURE HTML/CSS CHARTS
+           ========================================================= */
+        .report-header-box {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .report-header-box h2 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .report-header-box .rep-sub {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .report-header-box .rep-credit {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 3px 12px;
+            border-radius: 6px;
+            background: var(--teal-light);
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .meta-item span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 11px;
+        }
+
+        .meta-item strong {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .hero-result-wrap {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .static-gauge {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin: 0 auto;
+        }
+
+        .static-gauge-inner {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .gauge-score {
+            font-size: 25px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .gauge-max {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .verdict-panel {
+            flex: 1;
+            min-width: 240px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-soft);
+        }
+
+        .verdict-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .verdict-desc {
+            font-size: 13px;
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+
+        /* 3 Comparison Cards (Total, Verbal, Nonverbal) */
+        .compare-3-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .compare-card {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .compare-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .compare-score {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 4px 0;
+        }
+
+        .compare-cut {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        /* Official Page 11 Score Sheet (2-Column Grid) */
+        .sheet-2col {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .sheet-col {
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 12px;
+            background: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sheet-group-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            padding-bottom: 4px;
+            border-bottom: 2px solid var(--primary-border);
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .sheet-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 4px 0;
+            border-bottom: 1px dashed #E2E8F0;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .sheet-row:last-child {
+            border-bottom: none;
+        }
+
+        .sheet-box {
+            width: 30px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1.5px solid var(--border-strong);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Pure HTML/CSS Compact Charts with Reference Lines */
+        .chart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .chart-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .bar-track-rel {
+            position: relative;
+            width: 100%;
+            height: 14px;
+            background: var(--bg-subtle);
+            border-radius: 7px;
+            overflow: visible;
+        }
+
+        .bar-fill-rtl {
+            height: 100%;
+            border-radius: 7px;
+        }
+
+        /* Reference Marker Line Positioned from Right (RTL: 0% on right, 100% on left) */
+        .ref-line {
+            position: absolute;
+            top: -3px;
+            bottom: -3px;
+            width: 2px;
+            background: #0F172A;
+            z-index: 2;
+        }
+
+        .ref-line.cut-line {
+            background: #DC2626;
+        }
+
+        .chart-legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .legend-mark {
+            display: inline-block;
+            width: 12px;
+            height: 3px;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        /* Chart 3: Rating 1-5 Frequency Bars */
+        .freq-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+        }
+
+        .freq-bar-track {
+            flex: 1;
+            height: 10px;
+            background: var(--bg-subtle);
+            border-radius: 5px;
+            overflow: hidden;
+            min-width: 70px;
+        }
+
+        /* Strengths & Weaknesses Lists */
+        .sw-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .sw-box {
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 14px;
+            background: var(--bg-page);
+        }
+
+        .sw-item {
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-right: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* Signature Block */
+        .sig-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-top: 16px;
+        }
+
+        .sig-line {
+            margin-top: 28px;
+            border-top: 1px solid var(--border-strong);
+            padding-top: 4px;
+            color: var(--text-muted);
+        }
+
+        .print-footer-credit {
+            text-align: center;
+            margin-top: 14px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-soft);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--teal);
+        }
+
+        /* Modal & Toast */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-panel {
+            background: #FFFFFF;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 450px;
+            max-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+        }
+
+        .modal-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 14px 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .saved-card {
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .toast-box {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #FFFFFF;
+            background: var(--text-main);
+        }
+
+        .app-footer {
+            text-align: center;
+            padding: 14px 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 700;
+            border-top: 1px solid var(--border-soft);
+            background: #FFFFFF;
+        }
+
+        /* =========================================================
+           7. RESPONSIVE MOBILE BREAKPOINTS
+           ========================================================= */
+        @media (max-width: 680px) {
+            .card {
+                padding: 16px 14px;
+            }
+            .intro-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .form-grid,
+            .overview-grid,
+            .meta-grid,
+            .compare-3-grid,
+            .sheet-2col,
+            .sw-grid,
+            .sig-grid {
+                grid-template-columns: 1fr;
+            }
+            .scale-legend-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .dim-tabs-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .index-grid-24 {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        /* =========================================================
+           8. DEDICATED PROFESSIONAL A4 PRINT LAYOUT
+           ========================================================= */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+
+            html, body {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                font-size: 9.5pt !important;
+                line-height: 1.45 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            .app-main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .card {
+                border: 1px solid #CBD5E1 !important;
+                border-radius: 10px !important;
+                padding: 12px !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                margin-bottom: 10px !important;
+            }
+
+            .meta-grid {
+                grid-template-columns: repeat(4, 1fr) !important;
+            }
+
+            .compare-3-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+
+            .sheet-2col,
+            .sw-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .sig-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+
+            .print-page-break {
+                break-before: page !important;
+                page-break-before: always !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         GENTLE STATIC TOP STRIP («صلِّ على محمد وآل محمد» + Optional Counter)
+         ========================================================= -->
+    <div class="salawat-strip no-print">
+        <div class="salawat-inner">
+            <span>صلِّ على محمد وآل محمد</span>
+            <button type="button" class="salawat-btn" onclick="incrementSalawat()" title="اضغط لزيادة عداد الصلوات">
+                <span>تسجيل صلاة</span>
+                <span id="salawat-counter" class="salawat-num">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         HEADER (Hidden on Print)
+         ========================================================= -->
+    <header class="app-header no-print">
+        <div class="header-inner">
+            <div class="brand-wrap">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        <line x1="9" y1="8" x2="16" y2="8"/>
+                        <line x1="9" y1="12" x2="14" y2="12"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">مقياس التقدير لمايكل بست للكشف عن حالات صعوبات التعلم</div>
+                    <div class="brand-credit">تصميم التطبيق: أخصائي التخاطب عمرو الجمل</div>
+                </div>
+            </div>
+
+            <button type="button" class="saved-trigger" onclick="openSavedModal()">
+                <span>الحالات المحفوظة</span>
+                <span id="saved-count-badge" class="saved-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         3-STEP STATIC STEPPER (Hidden on Print)
+         ========================================================= -->
+    <nav class="stepper-bar no-print" aria-label="خطوات التطبيق">
+        <div class="stepper-inner">
+            <button type="button" id="stepper-1" class="step-btn active" onclick="goToStep(1)">
+                <span class="step-num">1</span>
+                <span>بيانات الحالة والتعريف</span>
+            </button>
+            <button type="button" id="stepper-2" class="step-btn" onclick="goToStep(2)">
+                <span class="step-num">2</span>
+                <span>تطبيق المقياس (24 فقرة)</span>
+            </button>
+            <button type="button" id="stepper-3" class="step-btn" onclick="goToStep(3)">
+                <span class="step-num">3</span>
+                <span>الرصد والتقرير والطباعة</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         MAIN CENTERED COLUMN (max-width: 820px)
+         ========================================================= -->
+    <main class="app-main">
+
+        <!-- =====================================================
+             STEP 1: بيانات الحالة والتعريف بالمقياس
+             ===================================================== -->
+        <section id="step-1" class="stack-lg no-print">
+            <div class="card">
+                <!-- Static Calm Educational SVG Banner -->
+                <div class="intro-banner">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;" aria-hidden="true">
+                        <rect x="4" y="4" width="56" height="56" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+                        <path d="M16 18H44V46H16V18Z" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2"/>
+                        <line x1="22" y1="25" x2="38" y2="25" stroke="#1E40AF" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="22" y1="32" x2="35" y2="32" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="22" y1="39" x2="32" y2="39" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="44" cy="44" r="10" fill="#0F766E"/>
+                        <path d="M40 44L43 47L48.5 41.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div>
+                        <h2>مقياس التقدير لمايكل بست للكشف عن حالات صعوبات التعلم</h2>
+                        <p>أداة كشف وتقدير تربوي مبدئي تتكون من 24 مهارة موزعة على 5 أبعاد رئيسية (لفظية وغير لفظية) على سلم تقدير من 1 إلى 5، مع حساب تلقائي دقيق وتقرير A4 جاهز للطباعة.</p>
+                    </div>
+                </div>
+
+                <!-- Student / Case Data Form -->
+                <div class="section-title">بيانات الطالب / الحالة</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="st-name">اسم الطالب / الطالبة</label>
+                        <input type="text" id="st-name" class="form-control" placeholder="أدخل اسم الطالب الكامل">
+                    </div>
+
+                    <div class="form-group">
+                        <label>النوع</label>
+                        <div class="gender-grid">
+                            <button type="button" id="gender-male" class="gender-btn" onclick="setGender('ذكر')">ذكر</button>
+                            <button type="button" id="gender-female" class="gender-btn" onclick="setGender('أنثى')">أنثى</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="st-age">العمر (بالسنوات)</label>
+                        <input type="number" id="st-age" class="form-control" min="4" max="20" step="0.5" placeholder="مثال: 9">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="st-grade">الصف الدراسي</label>
+                        <input type="text" id="st-grade" class="form-control" placeholder="مثال: الصف الثالث الابتدائي">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="st-school">المدرسة</label>
+                        <input type="text" id="st-school" class="form-control" placeholder="اسم المدرسة أو المركز">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="st-teacher">اسم المعلم / القائم بالتقدير</label>
+                        <input type="text" id="st-teacher" class="form-control" placeholder="اسم المعلم الملاحِظ">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="st-examiner">اسم الأخصائي / الفاحص</label>
+                        <input type="text" id="st-examiner" class="form-control" value="أخصائي التخاطب عمرو الجمل">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="st-date">تاريخ التطبيق</label>
+                        <input type="date" id="st-date" class="form-control">
+                    </div>
+                </div>
+
+                <!-- Scale Structure & Cutoff Overview Card -->
+                <div class="section-title">بنية المقياس ونقاط القطع الرسمية</div>
+
+                <div class="overview-grid">
+                    <div class="overview-box">
+                        <h3>المقاييس اللفظية (9 فقرات)</h3>
+                        <p>• الاستيعاب السمعي والذاكرة (4 فقرات — المتوسط 12)</p>
+                        <p>• اللغة (5 فقرات — المتوسط 15)</p>
+                        <p style="margin-top:6px; color:var(--sc-1); font-weight:700;">نقطة القطع: أقل من 20 (المتوسط النظري 27)</p>
+                    </div>
+                    <div class="overview-box">
+                        <h3>المقاييس غير اللفظية (15 فقرة)</h3>
+                        <p>• المعرفة العامة (4 فقرات — المتوسط 12)</p>
+                        <p>• التناسق الحركي (3 فقرات — المتوسط 9)</p>
+                        <p>• السلوك الشخصي والاجتماعي (8 فقرات — المتوسط 24)</p>
+                        <p style="margin-top:6px; color:var(--sc-1); font-weight:700;">نقطة القطع: أقل من 40 (المتوسط النظري 45)</p>
+                    </div>
+                </div>
+
+                <div class="overview-box" style="margin-bottom:14px; text-align:center; background:var(--primary-light); border-color:var(--primary-border);">
+                    <strong style="color:var(--primary);">معيار الدرجة الكلية (24 فقرة — المدى 24 إلى 120):</strong>
+                    <span style="color:var(--sc-1); font-weight:700;"> أقل من 65 تشير إلى احتمال صعوبة تعلم </span>
+                    <span style="color:var(--text-body);"> (المعدل المتوسط النظري = 72)</span>
+                </div>
+
+                <!-- 1 to 5 Scale Legend -->
+                <div class="sub-note" style="font-weight:700; color:var(--text-body); margin-bottom:6px;">سلم التقدير الخماسي (1 = أدنى قدرة / 5 = أعلى قدرة):</div>
+                <div class="scale-legend-grid">
+                    <div class="legend-pill" style="background:var(--sc-1-bg); border-color:var(--sc-1-bd); color:var(--sc-1);">
+                        <span class="legend-num">1</span>أدنى مستوى (صعوبة قوية)
+                    </div>
+                    <div class="legend-pill" style="background:var(--sc-2-bg); border-color:var(--sc-2-bd); color:var(--sc-2);">
+                        <span class="legend-num">2</span>بين المتدني والمتوسط
+                    </div>
+                    <div class="legend-pill" style="background:var(--sc-3-bg); border-color:var(--sc-3-bd); color:var(--sc-3);">
+                        <span class="legend-num">3</span>متوسط (نقطة الفصل)
+                    </div>
+                    <div class="legend-pill" style="background:var(--sc-4-bg); border-color:var(--sc-4-bd); color:var(--sc-4);">
+                        <span class="legend-num">4</span>بين المتوسط والمرتفع
+                    </div>
+                    <div class="legend-pill" style="background:var(--sc-5-bg); border-color:var(--sc-5-bd); color:var(--sc-5);">
+                        <span class="legend-num">5</span>أعلى مستوى للقدرة
+                    </div>
+                </div>
+
+                <!-- Step 1 Actions -->
+                <div class="actions-row">
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-soft" onclick="fillDemoCase('ld')">تعبئة تجريبية (حالة صعوبة تعلم)</button>
+                        <button type="button" class="btn btn-soft" onclick="fillDemoCase('normal')">تعبئة تجريبية (حالة طبيعية)</button>
+                        <button type="button" class="btn btn-outline" onclick="openSavedModal()">الحالات المحفوظة</button>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="goToStep(2)">بدء تطبيق المقياس ←</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STEP 2: تطبيق المقياس (24 فقرة — 5 أبعاد)
+             ===================================================== -->
+        <section id="step-2" class="hidden stack-md no-print">
+
+            <!-- Sticky Progress, 5 Dimension Tabs & 1–24 Index -->
+            <div class="sticky-step2-bar">
+                <div class="actions-row">
+                    <div style="font-size:13.5px; font-weight:700;">
+                        التقدم: <strong id="progress-count-txt" style="color:var(--teal);">0</strong> / 24 فقرة
+                        <span style="color:#CBD5E1; margin:0 6px;">|</span>
+                        <span id="live-sub-hint" style="color:var(--primary);">البُعد 1 من 5</span>
+                    </div>
+
+                    <div class="actions-group">
+                        <div class="mode-switch">
+                            <button type="button" id="view-btn-dim" class="mode-tab active" onclick="setViewMode('dim')">وضع البُعد الكامل</button>
+                            <button type="button" id="view-btn-item" class="mode-tab" onclick="setViewMode('item')">وضع فقرة بفقرة</button>
+                        </div>
+                        <button type="button" class="btn btn-soft" style="min-height:34px; padding:4px 10px; font-size:12px;" onclick="toggleIndex24()">فهرس 1–24</button>
+                    </div>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-bar-fill" class="progress-fill" style="width:0%;"></div>
+                </div>
+
+                <!-- 5 Dimension Tabs -->
+                <div id="dim-tabs-row" class="dim-tabs-row"></div>
+
+                <!-- Quick 1–24 Numeric Index -->
+                <div id="index-grid-24" class="index-grid-24 hidden"></div>
+            </div>
+
+            <!-- Dynamic Items Render Area -->
+            <div id="items-render-area" class="stack-md"></div>
+
+            <!-- Validation Banner (Missing Items) -->
+            <div id="missing-banner" class="missing-banner hidden">
+                <span id="missing-banner-text"></span>
+                <button type="button" class="btn btn-primary" style="min-height:36px; padding:6px 12px; font-size:12px;" onclick="jumpToFirstMissing()">الانتقال لأول فقرة ناقصة</button>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="card" style="padding:12px 16px;">
+                <div class="actions-row">
+                    <button type="button" id="btn-prev-step2" class="btn btn-outline" onclick="prevStep2()">السابق</button>
+                    <button type="button" id="btn-next-step2" class="btn btn-primary" onclick="nextStep2()">التالي ←</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             STEP 3: استمارة الرصد والتقرير النهائي الشامل + طباعة A4
+             ===================================================== -->
+        <section id="step-3" class="hidden stack-lg">
+
+            <!-- Toolbar (Hidden on Print) -->
+            <div class="card no-print" style="padding:14px 16px;">
+                <div class="actions-row" style="margin-bottom:10px;">
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-primary" onclick="printFinalReport()">طباعة التقرير النهائي / حفظ PDF</button>
+                        <button type="button" class="btn btn-teal" onclick="saveCurrentCase()">حفظ الحالة</button>
+                    </div>
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-outline" onclick="goToStep(2)">تعديل الإجابات</button>
+                        <button type="button" class="btn btn-danger-outline" onclick="startNewCase()">حالة جديدة</button>
+                    </div>
+                </div>
+
+                <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--text-body); cursor:pointer;">
+                    <input type="checkbox" id="include-details-cb" checked onchange="toggleAppendix24(this.checked)" style="width:16px; height:16px; accent-color:var(--primary);">
+                    <span>تضمين جدول تفاصيل الاستجابات الـ 24 في الطباعة</span>
+                </label>
+            </div>
+
+            <!-- 1. Official Header + Case Info + Hero Gauge & 3 Comparison Cards -->
+            <div class="card">
+                <div class="report-header-box">
+                    <h2>تقرير مقياس التقدير لمايكل بست للكشف عن حالات صعوبات التعلم</h2>
+                    <div class="rep-sub">التقرير التربوي والإكلينيكي الشامل (24 مهارة — 5 أبعاد رئيسية)</div>
+                    <div class="rep-credit">تصميم التطبيق: أخصائي التخاطب عمرو الجمل</div>
+                </div>
+
+                <div id="rep-meta-grid" class="meta-grid"></div>
+
+                <div class="hero-result-wrap">
+                    <!-- Static Compact Circular Gauge (115px) -->
+                    <div id="rep-gauge" class="static-gauge">
+                        <div class="static-gauge-inner">
+                            <div id="rep-total-num" class="gauge-score">0</div>
+                            <div class="gauge-max">من 120</div>
+                        </div>
+                    </div>
+
+                    <!-- Overall Verdict Box -->
+                    <div id="rep-verdict-box" class="verdict-panel">
+                        <div id="rep-verdict-title" class="verdict-title">--</div>
+                        <div id="rep-verdict-desc" class="verdict-desc">--</div>
+                    </div>
+                </div>
+
+                <!-- 3 Cutoff Comparison Cards -->
+                <div id="compare-3-grid" class="compare-3-grid"></div>
+            </div>
+
+            <!-- 2. Official Score Recording Form (Matching Pages 11 & 12) -->
+            <div class="card">
+                <div class="section-title">استمارة رصد الدرجات الرسمية (المهارات الـ 24)</div>
+                <div id="official-score-sheet" class="sheet-2col"></div>
+
+                <div class="section-title" style="margin-top:6px;">الدرجة على المهارات الجزئية والفرعية والدرجة الكلية</div>
+                <div class="table-wrap">
+                    <table class="clinical-table">
+                        <thead>
+                            <tr>
+                                <th class="text-right">البُعد / المقياس</th>
+                                <th>عدد الفقرات</th>
+                                <th>الدرجة المحصلة</th>
+                                <th>المدى</th>
+                                <th>المتوسط النظري</th>
+                                <th>نقطة القطع / المرجع</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summary-scores-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. Chart 1: 5 Dimensions Horizontal Bars with 60% Mean Marker (Pure HTML/CSS) -->
+            <div class="card">
+                <div class="section-title">مقارنة الأبعاد الخمسة مع المتوسط النظري (60%)</div>
+                <div id="chart-5-dims" class="chart-list"></div>
+                <div class="chart-legend-row">
+                    <span><span class="legend-mark" style="background:#0F172A;"></span>الخط العمودي الأسود = المتوسط النظري (الدرجة 3 لكل فقرة = 60%)</span>
+                </div>
+            </div>
+
+            <!-- 4. Chart 2: Verbal vs Nonverbal with Official Cutoffs (Pure HTML/CSS) -->
+            <div class="card">
+                <div class="section-title">مقارنة المقياس اللفظي وغير اللفظي مع نقاط القطع الرسمية</div>
+                <div id="chart-verbal-nonverbal" class="chart-list"></div>
+                <div class="chart-legend-row">
+                    <span><span class="legend-mark" style="background:#DC2626;"></span>الخط الأحمر = نقطة القطع الرسمية (20 للفظي / 40 لغير اللفظي)</span>
+                    <span><span class="legend-mark" style="background:#0F172A;"></span>الخط الأسود = المعدل المتوسط النظري (27 للفظي / 45 لغير اللفظي)</span>
+                </div>
+            </div>
+
+            <!-- 5. Chart 3: Rating Distribution (1 to 5) -->
+            <div class="card">
+                <div class="section-title">توزيع مستويات التقدير عبر الفقرات الـ 24 (من 1 إلى 5)</div>
+                <div id="chart-rating-dist" class="table-wrap"></div>
+            </div>
+
+            <!-- 6. Strengths & Weaknesses Analysis -->
+            <div class="card">
+                <div class="section-title">تحليل نقاط الضعف (تحتاج تدخلاً) ونقاط القوة البارزة</div>
+                <div class="sw-grid">
+                    <div class="sw-box" style="background:#FFFBFB; border-color:var(--sc-1-bd);">
+                        <div style="font-size:13.5px; font-weight:700; color:var(--sc-1);">مهارات تحتاج تدخلاً ودعماً (الدرجة 1 أو 2)</div>
+                        <div id="weaknesses-list"></div>
+                    </div>
+                    <div class="sw-box" style="background:#F7FEF9; border-color:var(--sc-4-bd);">
+                        <div style="font-size:13.5px; font-weight:700; color:var(--sc-4);">نقاط القوة البارزة (الدرجة 4 أو 5)</div>
+                        <div id="strengths-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Smart Auto-Generated Editable Clinical Notes & Recommendations -->
+            <div class="card">
+                <div class="actions-row" style="margin-bottom:10px;">
+                    <div class="section-title" style="margin-bottom:0;">التفسير والتوصيات التربوية والعلاجية</div>
+                    <button type="button" class="btn btn-soft no-print" style="min-height:36px; padding:6px 12px; font-size:12px;" onclick="regenerateAutoNotes()">إعادة التوليد التلقائي</button>
+                </div>
+
+                <textarea id="clinical-notes-input" rows="11" class="form-control no-print" oninput="syncPrintNotes()"></textarea>
+                <div id="clinical-notes-print" class="print-only" style="white-space:pre-wrap; font-size:9.5pt; line-height:1.65; color:#0F172A;"></div>
+            </div>
+
+            <!-- 8. Optional Detailed Table of All 24 Responses (For Print) -->
+            <div id="appendix-24-card" class="card print-page-break">
+                <div class="section-title">ملحق تفاصيل الاستجابات الـ 24 الكامل</div>
+                <div class="table-wrap">
+                    <table class="clinical-table" style="font-size:11.5px;">
+                        <thead>
+                            <tr>
+                                <th style="width:34px;">م</th>
+                                <th class="text-right" style="width:155px;">المهارة والبُعد</th>
+                                <th class="text-right">البديل المختار</th>
+                                <th style="width:54px;">الدرجة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appendix-24-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 9. Official Specialist Approval & Signature Block -->
+            <div class="card">
+                <div style="font-size:13.5px; font-weight:700; color:var(--text-main);">اعتماد وتوقيع الأخصائي / الفاحص</div>
+                <div class="sig-grid">
+                    <div>
+                        <div>الأخصائي / الفاحص</div>
+                        <div id="sig-examiner" class="sig-line">أخصائي التخاطب عمرو الجمل</div>
+                    </div>
+                    <div>
+                        <div>التاريخ</div>
+                        <div id="sig-date" class="sig-line"></div>
+                    </div>
+                    <div>
+                        <div>التوقيع والختم</div>
+                        <div class="sig-line"></div>
+                    </div>
+                </div>
+                <div class="print-footer-credit">
+                    مقياس التقدير لمايكل بست للكشف عن حالات صعوبات التعلم — تصميم التطبيق: أخصائي التخاطب عمرو الجمل
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Persistent Footer -->
+    <footer class="app-footer no-print">
+        مقياس التقدير لمايكل بست للكشف عن حالات صعوبات التعلم • تصميم التطبيق: أخصائي التخاطب عمرو الجمل
+    </footer>
+
+    <!-- =========================================================
+         SAVED CASES MODAL (localStorage)
+         ========================================================= -->
+    <div id="saved-modal" class="modal-backdrop hidden no-print" onclick="closeSavedModal()">
+        <div class="modal-panel" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <strong style="font-size:15px;">الحالات المحفوظة محلياً</strong>
+                <button type="button" class="btn btn-soft" style="min-height:34px; padding:4px 10px;" onclick="closeSavedModal()">✕</button>
+            </div>
+            <div id="saved-cases-list" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-box" class="toast-box no-print"></div>
+
+    <!-- =========================================================
+         VANILLA JAVASCRIPT (ZERO EXTERNAL LIBRARIES)
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           1. EXACT 5 DIMENSIONS, 24 SKILLS & 120 VERBATIM OPTIONS
+           --------------------------------------------------------- */
+        const DIMENSIONS = [
+            {
+                key: 'auditory',
+                order: 'أولاً',
+                name: 'الاستيعاب السمعي والذاكرة',
+                shortName: 'الاستيعاب',
+                group: 'verbal',
+                groupName: 'مقياس لفظي',
+                mean: 12,
+                min: 4,
+                max: 20,
+                items: [
+                    {
+                        id: 1,
+                        title: 'فهم معاني الكلمات',
+                        options: [
+                            'قدرة الطالب على الفهم لمعاني الكلمات بشكل عام ضعيفة جداً.',
+                            'يواجه صعوبة في فهم بعض الكلمات.',
+                            'يفهم معاني الكلمات المناسبة لمستوى عمره وصفه.',
+                            'يفهم معاني الكلمات التي تفوق مستوى عمره وصفه.',
+                            'قدرته عالية على فهم الكلمات المجردة منها.'
+                        ]
+                    },
+                    {
+                        id: 2,
+                        title: 'اتباع التعليمات',
+                        options: [
+                            'لا يستطيع اتباع التعليمات المعطاة له.',
+                            'يتبع التعليمات البسيطة مع حاجته للمساعدة.',
+                            'يتبع التعليمات البسيطة والمعروفة لديه فقط.',
+                            'يتذكر التعليمات المطوّلة ويتمكن من اتباعها بشكل جيد.',
+                            'يظهر قدرة عالية في اتباع التعليمات وتذكرها.'
+                        ]
+                    },
+                    {
+                        id: 3,
+                        title: 'المحادثة (فهم المناقشات الصفية)',
+                        options: [
+                            'يظهر قصوراً واضحاً في الانتباه للنقاش الصفي.',
+                            'يفتقر إلى فهم النقاش الصفي بالرغم من حرصه على الانتباه.',
+                            'يصغي للنقاش الصفي المناسب لمستوى عمره وصفه ويتابعه.',
+                            'يظهر الانتباه للنقاش الصفي واستفادته منه.',
+                            'يمتاز بالانتباه والمشاركة الفعالة في النشاط الصفي.'
+                        ]
+                    },
+                    {
+                        id: 4,
+                        title: 'التذكر (الذاكرة)',
+                        options: [
+                            'يعاني من ضعف شديد في الذاكرة.',
+                            'يستطيع تذكر المعلومات مع التكرار.',
+                            'قدرته على تذكر المعلومات مقبولة وتناسب مستوى عمره وصفه.',
+                            'يظهر قدرة جيدة على تذكر المعلومات المتنوعة.',
+                            'قدرته عالية جداً على تذكر التفاصيل والمحتوى.'
+                        ]
+                    }
+                ]
+            },
+            {
+                key: 'language',
+                order: 'ثانياً',
+                name: 'اللغة',
+                shortName: 'اللغة',
+                group: 'verbal',
+                groupName: 'مقياس لفظي',
+                mean: 15,
+                min: 5,
+                max: 25,
+                items: [
+                    {
+                        id: 5,
+                        title: 'المفردات',
+                        options: [
+                            'مفرداته اللغوية ضعيفة جداً.',
+                            'مفرداته اللغوية مقبولة.',
+                            'مفرداته اللغوية مناسبة لمستوى عمره وصفه.',
+                            'مفرداته اللغوية تفوق مستوى عمره وصفه.',
+                            'مفرداته ممتازة وغنية جداً.'
+                        ]
+                    },
+                    {
+                        id: 6,
+                        title: 'القواعد',
+                        options: [
+                            'دائماً يستخدم جملاً ناقصة ذات أخطاء نحوية.',
+                            'أحياناً يستخدم جملاً ناقصة ذات أخطاء نحوية.',
+                            'يستخدم جملاً سليمة مناسبة لمستوى عمره وصفه.',
+                            'يظهر قدرة لغوية جيدة جداً.',
+                            'يتحدث اللغة السليمة بصورة ممتازة.'
+                        ]
+                    },
+                    {
+                        id: 7,
+                        title: 'تذكر المفردات',
+                        options: [
+                            'غير قادر على تذكر الكلمة المطلوبة.',
+                            'يجتهد في استعمال المفردات المناسبة له.',
+                            'قدرته على تذكر الكلمات مناسبة لمستوى عمره وصفه.',
+                            'قدرته على تذكر المفردات جيدة جداً.',
+                            'يمتاز بالطلاقة والمرونة في الحديث.'
+                        ]
+                    },
+                    {
+                        id: 8,
+                        title: 'سرد القصص',
+                        options: [
+                            'غير قادر على سرد القصص المفهومة.',
+                            'يواجه صعوبة في تنظيم الأفكار وترتيبها.',
+                            'قدرته على تنظيم أفكاره مناسبة لمستوى صفه وعمره.',
+                            'قدرته على تنظيم أفكاره متوسطة.',
+                            'يفوق أقرانه في تنظيم أفكاره وترتيبها.'
+                        ]
+                    },
+                    {
+                        id: 9,
+                        title: 'بناء الأفكار',
+                        options: [
+                            'غير قادر على ربط أفكاره المشتتة وبنائها بصورة صحيحة.',
+                            'يواجه صعوبة في ربط أفكاره وبنائها بصورة صحيحة.',
+                            'قدرته على ربط أفكاره وبنائها مناسبة لمستوى صفه وعمره.',
+                            'قدرته على ربط أفكاره وبنائها جيدة جداً.',
+                            'يفوق أقرانه في ربط وبناء أفكاره بدرجة ممتازة.'
+                        ]
+                    }
+                ]
+            },
+            {
+                key: 'general',
+                order: 'ثالثاً',
+                name: 'المعرفة العامة',
+                shortName: 'المعرفة العامة',
+                group: 'nonverbal',
+                groupName: 'مقياس غير لفظي',
+                mean: 12,
+                min: 4,
+                max: 20,
+                items: [
+                    {
+                        id: 10,
+                        title: 'إدراك أهمية الوقت',
+                        options: [
+                            'لا يشعر بأهمية الوقت فهو دائماً متأخر.',
+                            'يراعي أهمية الوقت والحضور المبكر.',
+                            'قدرته على إدراك أهمية الوقت تتناسب مع مستوى عمره وصفه.',
+                            'يهتم بالحضور المبكر ولا يتأخر إلا بسبب مقنع.',
+                            'يمتاز بالقدرة العالية على إدراك أهمية الوقت وتنظيمه.'
+                        ]
+                    },
+                    {
+                        id: 11,
+                        title: 'إدراك المكان',
+                        options: [
+                            'لا يستطيع إدراك الأماكن المألوفة لديه.',
+                            'غالباً ما يضيع في الأماكن المألوفة لديه.',
+                            'يدرك الأماكن المألوفة لديه بصورة مناسبة لمستوى عمره وصفه.',
+                            'قدرته على إدراك الأماكن جيدة جداً.',
+                            'يمتاز بالقدرة العالية على إدراك الأماكن.'
+                        ]
+                    },
+                    {
+                        id: 12,
+                        title: 'إدراك العلاقات مثل: (صغير - كبير، قريب - بعيد، خفيف - ثقيل)',
+                        options: [
+                            'غير قادر على إدراك العلاقات.',
+                            'قدرته على إدراك العلاقات ضعيفة.',
+                            'قدرته على إدراك العلاقات مقبولة تتناسب مع مستوى عمره وصفه.',
+                            'قدرته على إدراك العلاقات جيدة جداً.',
+                            'قدرته على إدراك العلاقات ممتازة.'
+                        ]
+                    },
+                    {
+                        id: 13,
+                        title: 'معرفة الاتجاهات مثل: (يمين - شمال - شرق - غرب - جنوب ...)',
+                        options: [
+                            'يعاني من ضعف شديد في تمييز الاتجاهات.',
+                            'يخطئ أحياناً في تمييز الاتجاهات.',
+                            'قدرته على تمييز الاتجاهات مقبولة وتتناسب مع مستوى عمره وصفه.',
+                            'قدرته على تمييز الاتجاهات جيدة جداً.',
+                            'قدرته على معرفة الاتجاهات ممتازة.'
+                        ]
+                    }
+                ]
+            },
+            {
+                key: 'motor',
+                order: 'رابعاً',
+                name: 'التناسق الحركي',
+                shortName: 'التناسق الحركي',
+                group: 'nonverbal',
+                groupName: 'مقياس غير لفظي',
+                mean: 9,
+                min: 3,
+                max: 15,
+                items: [
+                    {
+                        id: 14,
+                        title: 'التناسق الحركي العام مثل: (المشي، الركض، القفز، التسلق)',
+                        options: [
+                            'تناسقه الحركي العام ضعيف جداً.',
+                            'تناسقه الحركي العام مقبول.',
+                            'تناسقه الحركي العام جيد ومناسب لمستوى عمره وصفه.',
+                            'تناسقه الحركي العام جيد جداً.',
+                            'تناسقه الحركي العام ممتاز.'
+                        ]
+                    },
+                    {
+                        id: 15,
+                        title: 'التوازن الجسمي',
+                        options: [
+                            'قدرته على التوازن الجسمي ضعيفة جداً.',
+                            'قدرته على التوازن الجسمي مقبولة.',
+                            'قدرته على التوازن الجسمي جيدة، ومناسبة لمستوى عمره وصفه.',
+                            'قدرته على التوازن الجسمي جيدة جداً.',
+                            'قدرته على التوازن الجسمي ممتازة.'
+                        ]
+                    },
+                    {
+                        id: 16,
+                        title: 'الدقة في استخدام اليدين في التقاط الأشياء الدقيقة أو الصغيرة الحجم',
+                        options: [
+                            'قدرته في استخدام يديه ضعيفة جداً.',
+                            'قدرته في استخدام يديه مقبولة.',
+                            'قدرته في استخدام يديه جيدة ومناسبة لمستوى عمره وصفه.',
+                            'قدرته في استخدام يديه جيدة جداً.',
+                            'قدرته في استخدام يديه ممتازة.'
+                        ]
+                    }
+                ]
+            },
+            {
+                key: 'social',
+                order: 'خامساً',
+                name: 'السلوك الشخصي والاجتماعي',
+                shortName: 'الاجتماعي والشخصي',
+                group: 'nonverbal',
+                groupName: 'مقياس غير لفظي',
+                mean: 24,
+                min: 8,
+                max: 40,
+                items: [
+                    {
+                        id: 17,
+                        title: 'التعاون',
+                        options: [
+                            'دائماً يسبب الإزعاج داخل الفصل.',
+                            'غالباً ما يقاطع الآخرين في الحديث.',
+                            'قدرته على التعاون مع الآخرين مناسبة لمستوى عمره وصفه.',
+                            'قدرته على التعاون مع الآخرين جيدة جداً.',
+                            'قدرته على التعاون مع الآخرين ممتازة.'
+                        ]
+                    },
+                    {
+                        id: 18,
+                        title: 'الانتباه والتركيز',
+                        options: [
+                            'قدرته على الانتباه والتركيز ضعيفة جداً.',
+                            'قدرته على الانتباه والتركيز مقبولة.',
+                            'قدرته على الانتباه والتركيز جيدة وتتناسب مع مستوى عمره وصفه.',
+                            'قدرته على الانتباه والتركيز جيدة جداً.',
+                            'قدرته على الانتباه والتركيز ممتازة.'
+                        ]
+                    },
+                    {
+                        id: 19,
+                        title: 'التنظيم',
+                        options: [
+                            'قدرته على التنظيم ضعيفة جداً.',
+                            'لا يهتم في تنظيم أعماله.',
+                            'قدرته على التنظيم مقبولة.',
+                            'قدرته على التنظيم جيدة تتناسب مع مستوى عمره وصفه.',
+                            'قدرته على التنظيم ممتازة.'
+                        ]
+                    },
+                    {
+                        id: 20,
+                        title: 'التصرفات في المواقف الجديدة (رحلة، حفلة، تغييرات في نظام الحياة اليومية)',
+                        options: [
+                            'لا يستطيع التصرف مع المواقف الجديدة حيث تسبب له الانفعال الشديد.',
+                            'يستجيب للمواقف الجديدة بدرجة ضعيفة.',
+                            'يستجيب للمواقف الجديدة بدرجة مناسبة لمستوى عمره وصفه.',
+                            'يستجيب للمواقف الجديدة بدرجة جيدة.',
+                            'يستجيب للمواقف الجديدة بدرجة ممتازة.'
+                        ]
+                    },
+                    {
+                        id: 21,
+                        title: 'التقبل الاجتماعي',
+                        options: [
+                            'لا يتقبله الآخرون.',
+                            'أحياناً يتحمله الآخرون.',
+                            'يتقبله الآخرون بدرجة مقبولة.',
+                            'يحبه الآخرون بشكل جيد.',
+                            'يحبه الآخرون بدرجة ممتازة.'
+                        ]
+                    },
+                    {
+                        id: 22,
+                        title: 'المسؤولية',
+                        options: [
+                            'غير قادر على تحمل المسؤولية.',
+                            'يتجنب تحمل المسؤولية.',
+                            'يتحمل المسؤولية المناسبة لمستوى عمره وصفه.',
+                            'يتحمل المسؤولية بدرجة جيدة.',
+                            'يظهر روح المبادرة والحماس في تحمل المسؤولية.'
+                        ]
+                    },
+                    {
+                        id: 23,
+                        title: 'إنجاز الواجب',
+                        options: [
+                            'لا يقوم بإنجاز واجباته مع توفر المساعدة والتوجيه له.',
+                            'نادراً ما يقوم بإنجاز واجباته مع توفر المساعدة والتوجيه له.',
+                            'يقوم بإنجاز واجباته المطلوبة منه بصورة مقبولة.',
+                            'يقوم بإنجاز واجباته المطلوبة منه بنفسه وبصورة جيدة جداً.',
+                            'يقوم بإنجاز واجباته المطلوبة منه بنفسه وبصورة ممتازة.'
+                        ]
+                    },
+                    {
+                        id: 24,
+                        title: 'اللباقة مع الآخرين (الإحساس مع الآخرين)',
+                        options: [
+                            'غير مهذب مع الآخرين.',
+                            'غالباً لا يراعي مشاعر الآخرين.',
+                            'يظهر أحياناً سلوكيات غير مقبولة اجتماعياً مع الآخرين.',
+                            'يحترم مشاعر الآخرين بدرجة جيدة.',
+                            'يلتزم بالسلوك الاجتماعي الممتاز مع الآخرين.'
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Flattened list of all 24 items with dimension references
+        const ALL_ITEMS = DIMENSIONS.flatMap((dim, dimIdx) =>
+            dim.items.map(it => ({ ...it, dimIdx, dimKey: dim.key, dimName: dim.name, dimGroup: dim.group }))
+        );
+
+        const SCORE_META = {
+            1: { label: 'ضعيف جداً (مؤشر صعوبة قوي)', color: '#DC2626', bg: '#FEF2F2', bd: '#FECACA' },
+            2: { label: 'دون المتوسط (احتمال صعوبة)', color: '#D97706', bg: '#FFFBEB', bd: '#FDE68A' },
+            3: { label: 'متوسط (مناسب للعمر والصف)', color: '#2563EB', bg: '#EFF6FF', bd: '#BFDBFE' },
+            4: { label: 'جيد جداً (فوق المتوسط)', color: '#059669', bg: '#ECFDF5', bd: '#A7F3D0' },
+            5: { label: 'ممتاز (متفوق)', color: '#047857', bg: '#ECFDF5', bd: '#6EE7B7' }
+        };
+
+        /* ---------------------------------------------------------
+           2. APPLICATION STATE & STORAGE
+           --------------------------------------------------------- */
+        const CASES_KEY = 'myklebust_ld_cases_amr_elgamal_v1';
+        const SALAWAT_KEY = 'myklebust_salawat_counter_v1';
+
+        const state = {
+            step: 1,
+            viewMode: 'dim', // 'dim' | 'item'
+            currentDimIdx: 0, // 0..4
+            currentItemIdx: 0, // 0..23
+            indexOpen: false,
+            gender: '',
+            scores: {}, // { 1: 1..5, ..., 24: 1..5 }
+            dimNotes: {}, // { auditory: "...", ... }
+            manualFinalNotes: false
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('st-date').value = new Date().toISOString().split('T')[0];
+            loadSalawat();
+            updateSavedCount();
+            goToStep(1);
+        });
+
+        function loadSalawat() {
+            const c = parseInt(localStorage.getItem(SALAWAT_KEY) || '0', 10) || 0;
+            document.getElementById('salawat-counter').textContent = c;
+        }
+
+        function incrementSalawat() {
+            const c = (parseInt(localStorage.getItem(SALAWAT_KEY) || '0', 10) || 0) + 1;
+            localStorage.setItem(SALAWAT_KEY, String(c));
+            document.getElementById('salawat-counter').textContent = c;
+            showToast('اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آل محمد', '#0F766E');
+        }
+
+        function showToast(msg, bg = '#0F172A') {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = 'toast';
+            el.style.background = bg;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 2400);
+        }
+
+        function setGender(g) {
+            state.gender = g;
+            document.getElementById('gender-male').className = g === 'ذكر' ? 'gender-btn selected' : 'gender-btn';
+            document.getElementById('gender-female').className = g === 'أنثى' ? 'gender-btn selected' : 'gender-btn';
+        }
+
+        /* ---------------------------------------------------------
+           3. STEPPER NAVIGATION & VALIDATION
+           --------------------------------------------------------- */
+        function goToStep(stepNum) {
+            if (stepNum === 3) {
+                const missing = getMissingItems();
+                if (missing.length > 0) {
+                    goToStep(2);
+                    showMissingBanner(missing);
+                    return;
+                }
+            }
+
+            state.step = stepNum;
+            [1, 2, 3].forEach(n => {
+                document.getElementById(`step-${n}`).classList.toggle('hidden', n !== stepNum);
+                document.getElementById(`stepper-${n}`).classList.toggle('active', n === stepNum);
+            });
+
+            if (stepNum === 2) renderStep2();
+            if (stepNum === 3) renderReport();
+            window.scrollTo(0, 0);
+        }
+
+        function getMissingItems() {
+            return ALL_ITEMS.filter(it => state.scores[it.id] === undefined);
+        }
+
+        function showMissingBanner(missing) {
+            const b = document.getElementById('missing-banner');
+            const nums = missing.map(m => m.id).join('، ');
+            document.getElementById('missing-banner-text').textContent =
+                `يرجى الإجابة على جميع الفقرات الـ 24 قبل عرض التقرير (متبقي ${missing.length} فقرة: رقم ${nums}).`;
+            b.classList.remove('hidden');
+        }
+
+        function jumpToFirstMissing() {
+            const missing = getMissingItems();
+            if (!missing.length) return;
+            const first = missing[0];
+            state.currentDimIdx = first.dimIdx;
+            state.currentItemIdx = first.id - 1;
+            document.getElementById('missing-banner').classList.add('hidden');
+            renderStep2();
+            if (state.viewMode === 'dim') {
+                const el = document.getElementById(`item-box-${first.id}`);
+                if (el) el.scrollIntoView();
+            }
+        }
+
+        /* ---------------------------------------------------------
+           4. STEP 2: RENDER 5 DIMENSIONS / 24 ITEMS
+           --------------------------------------------------------- */
+        function setViewMode(vm) {
+            state.viewMode = vm;
+            document.getElementById('view-btn-dim').classList.toggle('active', vm === 'dim');
+            document.getElementById('view-btn-item').classList.toggle('active', vm === 'item');
+            renderStep2();
+        }
+
+        function toggleIndex24() {
+            state.indexOpen = !state.indexOpen;
+            document.getElementById('index-grid-24').classList.toggle('hidden', !state.indexOpen);
+        }
+
+        function selectDimension(dimIdx) {
+            state.currentDimIdx = dimIdx;
+            state.currentItemIdx = DIMENSIONS[dimIdx].items[0].id - 1;
+            renderStep2();
+            window.scrollTo(0, 0);
+        }
+
+        function jumpToItem(itemIdx) {
+            const item = ALL_ITEMS[itemIdx];
+            state.currentItemIdx = itemIdx;
+            state.currentDimIdx = item.dimIdx;
+            renderStep2();
+            if (state.viewMode === 'dim') {
+                const el = document.getElementById(`item-box-${item.id}`);
+                if (el) el.scrollIntoView();
+            } else {
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function renderStep2() {
+            const answeredCount = Object.keys(state.scores).length;
+            document.getElementById('progress-count-txt').textContent = answeredCount;
+            document.getElementById('progress-bar-fill').style.width = `${(answeredCount / 24) * 100}%`;
+
+            if (answeredCount === 24) {
+                document.getElementById('missing-banner').classList.add('hidden');
+            }
+
+            // 5 Dimension Tabs
+            document.getElementById('dim-tabs-row').innerHTML = DIMENSIONS.map((dim, idx) => {
+                const done = dim.items.filter(it => state.scores[it.id] !== undefined).length;
+                const isDone = done === dim.items.length;
+                const isAct = idx === state.currentDimIdx;
+                return `
+                    <button type="button" class="dim-tab-btn ${isAct ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="selectDimension(${idx})">
+                        <span>${dim.shortName}</span>
+                        <span style="font-size:10.5px;">${done}/${dim.items.length}${isDone ? ' ✓' : ''}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Quick 1–24 Index Grid
+            document.getElementById('index-grid-24').innerHTML = ALL_ITEMS.map((it, idx) => {
+                const isAns = state.scores[it.id] !== undefined;
+                const isCur = state.viewMode === 'item' && idx === state.currentItemIdx;
+                const cls = isCur ? 'idx-btn current' : isAns ? 'idx-btn answered' : 'idx-btn';
+                return `<button type="button" class="${cls}" onclick="jumpToItem(${idx})" title="${it.title}">${it.id}</button>`;
+            }).join('');
+
+            const area = document.getElementById('items-render-area');
+
+            if (state.viewMode === 'dim') {
+                const dim = DIMENSIONS[state.currentDimIdx];
+                const dimSum = dim.items.reduce((s, it) => s + (state.scores[it.id] || 0), 0);
+                document.getElementById('live-sub-hint').textContent = `${dim.order}: ${dim.name}`;
+
+                area.innerHTML = `
+                    <div class="dim-header-banner">
+                        <div>
+                            <div style="font-size:12px; font-weight:700; color:var(--teal);">${dim.groupName} — ${dim.order}</div>
+                            <div style="font-size:16px; font-weight:700; color:var(--primary-dark);">${dim.name} (${dim.items.length} فقرات)</div>
+                        </div>
+                        <div style="font-size:12.5px; font-weight:700; color:var(--primary);">
+                            المجموع الحالي: ${dimSum} / ${dim.max} (المتوسط النظري: ${dim.mean})
+                        </div>
+                    </div>
+
+                    ${dim.items.map(it => buildItemCardHTML(it)).join('')}
+
+                    <div class="card" style="padding:14px 16px;">
+                        <label style="display:block; font-size:12.5px; font-weight:700; color:var(--text-body); margin-bottom:6px;">
+                            ملاحظة اختيارية قصيرة على بُعد «${dim.name}»:
+                        </label>
+                        <input type="text" class="form-control" style="min-height:42px;" placeholder="سجّل ملاحظتك الصفية أو السلوكية حول هذا البُعد (اختياري)..." value="${escapeHtml(state.dimNotes[dim.key] || '')}" oninput="state.dimNotes['${dim.key}'] = this.value">
+                    </div>
+                `;
+
+                document.getElementById('btn-prev-step2').disabled = state.currentDimIdx === 0;
+                document.getElementById('btn-next-step2').textContent = state.currentDimIdx === 4
+                    ? 'عرض النتيجة والتقرير النهائي ←'
+                    : 'البُعد التالي ←';
+            } else {
+                const item = ALL_ITEMS[state.currentItemIdx];
+                const dim = DIMENSIONS[item.dimIdx];
+                state.currentDimIdx = item.dimIdx;
+                document.getElementById('live-sub-hint').textContent = `الفقرة ${item.id} من 24 (${dim.shortName})`;
+
+                area.innerHTML = `
+                    <div class="dim-header-banner" style="padding:10px 14px;">
+                        <span style="font-size:13px; font-weight:700; color:var(--primary);">${dim.order}: ${dim.name} (${dim.groupName})</span>
+                        <span style="font-size:12px; font-weight:700; color:var(--text-muted);">الفقرة ${item.id} من 24</span>
+                    </div>
+                    ${buildItemCardHTML(item)}
+                `;
+
+                document.getElementById('btn-prev-step2').disabled = state.currentItemIdx === 0;
+                document.getElementById('btn-next-step2').textContent = (state.currentItemIdx === 23 || answeredCount === 24)
+                    ? 'عرض النتيجة والتقرير النهائي ←'
+                    : 'الفقرة التالية ←';
+            }
+        }
+
+        function buildItemCardHTML(item) {
+            const selected = state.scores[item.id];
+            return `
+                <div id="item-box-${item.id}" class="card">
+                    <div class="item-card-head">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <span class="item-num-tag">${item.id}</span>
+                            <h3 class="item-skill-title">${escapeHtml(item.title)}</h3>
+                        </div>
+                        ${selected ? `<span class="status-badge" style="background:${SCORE_META[selected].bg}; color:${SCORE_META[selected].color}; border-color:${SCORE_META[selected].bd};">الدرجة: ${selected}</span>` : '<span style="font-size:11.5px; color:var(--text-muted); font-weight:700;">اختر بديلاً واحداً</span>'}
+                    </div>
+                    <div class="options-stack">
+                        ${item.options.map((optText, idx) => {
+                            const val = idx + 1;
+                            const isSel = selected === val;
+                            return `
+                                <button type="button" class="opt-card ${isSel ? 'sel-' + val : ''}" onclick="selectScore(${item.id}, ${val})">
+                                    <span class="opt-num">${val}</span>
+                                    <span class="opt-text">${escapeHtml(optText)}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectScore(itemId, val) {
+            state.scores[itemId] = val;
+            state.manualFinalNotes = false;
+            if (state.viewMode === 'item' && state.currentItemIdx < 23) {
+                state.currentItemIdx++;
+                state.currentDimIdx = ALL_ITEMS[state.currentItemIdx].dimIdx;
+            }
+            renderStep2();
+        }
+
+        function prevStep2() {
+            if (state.viewMode === 'dim') {
+                if (state.currentDimIdx > 0) {
+                    state.currentDimIdx--;
+                    renderStep2();
+                    window.scrollTo(0, 0);
+                }
+            } else {
+                if (state.currentItemIdx > 0) {
+                    state.currentItemIdx--;
+                    state.currentDimIdx = ALL_ITEMS[state.currentItemIdx].dimIdx;
+                    renderStep2();
+                    window.scrollTo(0, 0);
+                }
+            }
+        }
+
+        function nextStep2() {
+            if (state.viewMode === 'dim') {
+                if (state.currentDimIdx < 4) {
+                    state.currentDimIdx++;
+                    renderStep2();
+                    window.scrollTo(0, 0);
+                } else {
+                    goToStep(3);
+                }
+            } else {
+                const answered = Object.keys(state.scores).length;
+                if (state.currentItemIdx < 23 && answered < 24) {
+                    state.currentItemIdx++;
+                    state.currentDimIdx = ALL_ITEMS[state.currentItemIdx].dimIdx;
+                    renderStep2();
+                    window.scrollTo(0, 0);
+                } else {
+                    goToStep(3);
+                }
+            }
+        }
+
+        /* ---------------------------------------------------------
+           5. EXACT MYKLEBUST SCORING & CLASSIFICATION ENGINE
+           --------------------------------------------------------- */
+        function computeResults() {
+            const dimResults = DIMENSIONS.map(dim => {
+                const raw = dim.items.reduce((s, it) => s + (Number(state.scores[it.id]) || 0), 0);
+                const pct = Math.round((raw / dim.max) * 100);
+                const avg = (raw / dim.items.length).toFixed(2);
+                const belowMean = raw < dim.mean;
+                return { ...dim, raw, pct, avg, belowMean, note: (state.dimNotes[dim.key] || '').trim() };
+            });
+
+            const verbal = dimResults[0].raw + dimResults[1].raw; // 9–45, mean 27, cutoff < 20
+            const nonverbal = dimResults[2].raw + dimResults[3].raw + dimResults[4].raw; // 15–75, mean 45, cutoff < 40
+            const total = verbal + nonverbal; // 24–120, mean 72, cutoff < 65
+
+            const verbalLow = verbal < 20;
+            const nonverbalLow = nonverbal < 40;
+            const totalLow = total < 65;
+
+            // Exact Classification Logic per Myklebust Guide
+            let verdict = {};
+            if (totalLow) {
+                let subtype = 'انخفاض عام متوزع على المهارات اللفظية وغير اللفظية';
+                if (verbalLow && nonverbalLow) subtype = 'شاملة (لفظية وغير لفظية معاً)';
+                else if (verbalLow) subtype = 'يغلب عليها الجانب اللفظي (دون 20)';
+                else if (nonverbalLow) subtype = 'يغلب عليها الجانب غير اللفظي (دون 40)';
+
+                verdict = {
+                    title: 'مؤشر صعوبة تعلم محتملة (دون نقطة القطع الكلية 65)',
+                    desc: `الدرجة الكلية (${total}) أقل من نقطة القطع الرسمية (65)، وتصنف المؤشرات كصعوبة تعلم محتملة: ${subtype}. يُوصى باستكمال التقييم التشخيصي المتخصص.`,
+                    color: '#DC2626',
+                    bg: '#FEF2F2',
+                    bd: '#FECACA',
+                    badgeCls: 'badge-danger'
+                };
+            } else if (verbalLow || nonverbalLow) {
+                const which = verbalLow && nonverbalLow
+                    ? 'اللفظي (< 20) وغير اللفظي (< 40)'
+                    : verbalLow
+                        ? 'اللفظي (أقل من نقطة القطع 20)'
+                        : 'غير اللفظي (أقل من نقطة القطع 40)';
+                verdict = {
+                    title: 'مؤشر صعوبة تعلم نوعية (رغم تجاوز الدرجة الكلية 65)',
+                    desc: `تجاوزت الدرجة الكلية (${total}) نقطة القطع (65)، غير أن المقياس الفرعي ${which} جاء دون نقطة القطع الرسمية، مما يشير إلى صعوبة نوعية تستوجب تدخلاً موجهاً.`,
+                    color: '#D97706',
+                    bg: '#FFFBEB',
+                    bd: '#FDE68A',
+                    badgeCls: 'badge-warn'
+                };
+            } else if (total < 72) {
+                verdict = {
+                    title: 'أداء حدّي (دون المتوسط النظري 72 — يستحق المتابعة والدعم الوقائي)',
+                    desc: `لم تنخفض أي درجة عن نقاط القطع الرسمية (20، 40، 65)، إلا أن الدرجة الكلية (${total}) تقع دون المعدل المتوسط النظري (72)، ما يوصي بالمتابعة الصفية والدعم الوقائي.`,
+                    color: '#2563EB',
+                    bg: '#EFF6FF',
+                    bd: '#BFDBFE',
+                    badgeCls: 'badge-info'
+                };
+            } else {
+                verdict = {
+                    title: 'أداء طبيعي / مناسب للعمر والصف أو أعلى من المتوسط (سواء)',
+                    desc: `تجاوزت الدرجة الكلية (${total}) والدرجتان اللفظية (${verbal}) وغير اللفظية (${nonverbal}) جميع نقاط القطع والمعدل المتوسط النظري (72)، بما يعكس أداءً طبيعياً مناسباً للعمر والصف.`,
+                    color: '#059669',
+                    bg: '#ECFDF5',
+                    bd: '#A7F3D0',
+                    badgeCls: 'badge-ok'
+                };
+            }
+
+            // Rating Distribution 1–5
+            const ratingDist = [1, 2, 3, 4, 5].map(val => {
+                const count = ALL_ITEMS.filter(it => state.scores[it.id] === val).length;
+                return { val, count, pct: Math.round((count / 24) * 100), meta: SCORE_META[val] };
+            });
+
+            const weaknesses = ALL_ITEMS
+                .filter(it => state.scores[it.id] <= 2)
+                .map(it => ({ ...it, score: state.scores[it.id], chosenText: it.options[state.scores[it.id] - 1] }))
+                .sort((a, b) => a.score - b.score || a.id - b.id);
+
+            const strengths = ALL_ITEMS
+                .filter(it => state.scores[it.id] >= 4)
+                .map(it => ({ ...it, score: state.scores[it.id], chosenText: it.options[state.scores[it.id] - 1] }))
+                .sort((a, b) => b.score - a.score || a.id - b.id);
+
+            return {
+                dimResults,
+                verbal, nonverbal, total,
+                verbalLow, nonverbalLow, totalLow,
+                verdict, ratingDist, weaknesses, strengths
+            };
+        }
+
+        function getCaseInfo() {
+            const ageVal = document.getElementById('st-age').value.trim();
+            return {
+                name: document.getElementById('st-name').value.trim() || 'غير محدد',
+                gender: state.gender || 'غير محدد',
+                age: ageVal ? `${ageVal} سنوات` : 'غير محدد',
+                ageRaw: ageVal,
+                grade: document.getElementById('st-grade').value.trim() || 'غير محدد',
+                school: document.getElementById('st-school').value.trim() || 'غير محدد',
+                teacher: document.getElementById('st-teacher').value.trim() || 'غير محدد',
+                examiner: document.getElementById('st-examiner').value.trim() || 'أخصائي التخاطب عمرو الجمل',
+                date: document.getElementById('st-date').value || new Date().toISOString().split('T')[0]
+            };
+        }
+
+        /* ---------------------------------------------------------
+           6. STEP 3: RENDER FULL REPORT, SCORE SHEET & PURE HTML/CSS CHARTS
+           --------------------------------------------------------- */
+        function renderReport() {
+            const info = getCaseInfo();
+            const res = computeResults();
+
+            // Meta Grid
+            document.getElementById('rep-meta-grid').innerHTML = `
+                <div class="meta-item"><span>اسم الطالب / الطالبة</span><strong>${escapeHtml(info.name)}</strong></div>
+                <div class="meta-item"><span>النوع</span><strong>${escapeHtml(info.gender)}</strong></div>
+                <div class="meta-item"><span>العمر</span><strong>${escapeHtml(info.age)}</strong></div>
+                <div class="meta-item"><span>الصف الدراسي</span><strong>${escapeHtml(info.grade)}</strong></div>
+                <div class="meta-item"><span>المدرسة</span><strong>${escapeHtml(info.school)}</strong></div>
+                <div class="meta-item"><span>المعلم / القائم بالتقدير</span><strong>${escapeHtml(info.teacher)}</strong></div>
+                <div class="meta-item"><span>الأخصائي / الفاحص</span><strong>${escapeHtml(info.examiner)}</strong></div>
+                <div class="meta-item"><span>تاريخ التطبيق</span><strong>${escapeHtml(info.date)}</strong></div>
+            `;
+
+            // Compact Static 115px Gauge
+            const deg = Math.round((res.total / 120) * 360);
+            document.getElementById('rep-gauge').style.background =
+                `conic-gradient(${res.verdict.color} 0deg ${deg}deg, #E2E8F0 ${deg}deg 360deg)`;
+            document.getElementById('rep-total-num').textContent = res.total;
+            document.getElementById('rep-total-num').style.color = res.verdict.color;
+
+            // Verdict Box
+            const vBox = document.getElementById('rep-verdict-box');
+            vBox.style.background = res.verdict.bg;
+            vBox.style.borderColor = res.verdict.bd;
+            document.getElementById('rep-verdict-title').textContent = res.verdict.title;
+            document.getElementById('rep-verdict-title').style.color = res.verdict.color;
+            document.getElementById('rep-verdict-desc').textContent = res.verdict.desc;
+
+            // 3 Cutoff Comparison Cards
+            document.getElementById('compare-3-grid').innerHTML = `
+                <div class="compare-card" style="${res.totalLow ? 'border-color:var(--sc-1-bd); background:var(--sc-1-bg);' : ''}">
+                    <div class="compare-title">الدرجة الكلية</div>
+                    <div class="compare-score" style="color:${res.totalLow ? 'var(--sc-1)' : 'var(--primary)'};">${res.total} / 120</div>
+                    <div class="compare-cut">نقطة القطع: أقل من 65 (المتوسط 72)</div>
+                    <span class="status-badge ${res.totalLow ? 'badge-danger' : 'badge-ok'}">${res.totalLow ? 'أقل من نقطة القطع — مؤشر صعوبة' : 'أعلى من نقطة القطع'}</span>
+                </div>
+                <div class="compare-card" style="${res.verbalLow ? 'border-color:var(--sc-1-bd); background:var(--sc-1-bg);' : ''}">
+                    <div class="compare-title">المقاييس اللفظية (9 فقرات)</div>
+                    <div class="compare-score" style="color:${res.verbalLow ? 'var(--sc-1)' : 'var(--primary)'};">${res.verbal} / 45</div>
+                    <div class="compare-cut">نقطة القطع: أقل من 20 (المتوسط 27)</div>
+                    <span class="status-badge ${res.verbalLow ? 'badge-danger' : 'badge-ok'}">${res.verbalLow ? 'أقل من نقطة القطع — مؤشر صعوبة' : 'أعلى من نقطة القطع'}</span>
+                </div>
+                <div class="compare-card" style="${res.nonverbalLow ? 'border-color:var(--sc-1-bd); background:var(--sc-1-bg);' : ''}">
+                    <div class="compare-title">المقاييس غير اللفظية (15 فقرة)</div>
+                    <div class="compare-score" style="color:${res.nonverbalLow ? 'var(--sc-1)' : 'var(--primary)'};">${res.nonverbal} / 75</div>
+                    <div class="compare-cut">نقطة القطع: أقل من 40 (المتوسط 45)</div>
+                    <span class="status-badge ${res.nonverbalLow ? 'badge-danger' : 'badge-ok'}">${res.nonverbalLow ? 'أقل من نقطة القطع — مؤشر صعوبة' : 'أعلى من نقطة القطع'}</span>
+                </div>
+            `;
+
+            // Official 2-Column Score Sheet (Page 11)
+            const renderSheetGroup = (dimRes) => `
+                <div>
+                    <div class="sheet-group-title">
+                        <span>${dimRes.shortName}</span>
+                        <span>المجموع: ${dimRes.raw} / ${dimRes.max}</span>
+                    </div>
+                    ${dimRes.items.map(it => {
+                        const sc = state.scores[it.id];
+                        const m = SCORE_META[sc];
+                        return `
+                            <div class="sheet-row">
+                                <span>${it.id}. ${escapeHtml(it.title)}</span>
+                                <span class="sheet-box" style="background:${m.bg}; border-color:${m.bd}; color:${m.color};">${sc}</span>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            document.getElementById('official-score-sheet').innerHTML = `
+                <div class="sheet-col">
+                    ${renderSheetGroup(res.dimResults[0])}
+                    ${renderSheetGroup(res.dimResults[1])}
+                    ${renderSheetGroup(res.dimResults[2])}
+                </div>
+                <div class="sheet-col">
+                    ${renderSheetGroup(res.dimResults[3])}
+                    ${renderSheetGroup(res.dimResults[4])}
+                </div>
+            `;
+
+            // Official Summary Table (Page 12 & 13)
+            document.getElementById('summary-scores-tbody').innerHTML = `
+                ${res.dimResults.map(d => `
+                    <tr>
+                        <td class="text-right" style="font-weight:700;">${d.name} (${d.groupName})</td>
+                        <td>${d.items.length}</td>
+                        <td style="font-weight:700; color:${d.belowMean ? 'var(--sc-2)' : 'var(--sc-4)'};">${d.raw}</td>
+                        <td>${d.min} – ${d.max}</td>
+                        <td>${d.mean}</td>
+                        <td>المتوسط: ${d.mean}</td>
+                        <td><span class="status-badge ${d.belowMean ? 'badge-warn' : 'badge-ok'}">${d.belowMean ? 'دون المتوسط' : 'متوسط فأعلى'}</span></td>
+                    </tr>
+                `).join('')}
+                <tr style="background:#EFF6FF; font-weight:700;">
+                    <td class="text-right">إجمالي المقاييس اللفظية (الاستيعاب + اللغة)</td>
+                    <td>9</td>
+                    <td style="color:${res.verbalLow ? 'var(--sc-1)' : 'var(--primary)'};">${res.verbal}</td>
+                    <td>9 – 45</td>
+                    <td>27 (مرجعي: 28)</td>
+                    <td>أقل من 20</td>
+                    <td><span class="status-badge ${res.verbalLow ? 'badge-danger' : 'badge-ok'}">${res.verbalLow ? 'دون القطع (صعوبة)' : 'أعلى من القطع'}</span></td>
+                </tr>
+                <tr style="background:#F0FDFA; font-weight:700;">
+                    <td class="text-right">إجمالي المقاييس غير اللفظية (المعرفة + الحركي + الاجتماعي)</td>
+                    <td>15</td>
+                    <td style="color:${res.nonverbalLow ? 'var(--sc-1)' : 'var(--teal)'};">${res.nonverbal}</td>
+                    <td>15 – 75</td>
+                    <td>45 (مرجعي: 49–50)</td>
+                    <td>أقل من 40</td>
+                    <td><span class="status-badge ${res.nonverbalLow ? 'badge-danger' : 'badge-ok'}">${res.nonverbalLow ? 'دون القطع (صعوبة)' : 'أعلى من القطع'}</span></td>
+                </tr>
+                <tr style="background:#F8FAFC; font-weight:700; font-size:13.5px;">
+                    <td class="text-right">الدرجة الكلية على المقياس</td>
+                    <td>24</td>
+                    <td style="color:${res.totalLow ? 'var(--sc-1)' : 'var(--primary)'};">${res.total}</td>
+                    <td>24 – 120</td>
+                    <td>72</td>
+                    <td>أقل من 65</td>
+                    <td><span class="status-badge ${res.totalLow ? 'badge-danger' : 'badge-ok'}">${res.totalLow ? 'دون القطع (صعوبة)' : 'أعلى من القطع'}</span></td>
+                </tr>
+            `;
+
+            // Chart 1: 5 Dimensions with 60% Theoretical Mean Reference Line (Pure HTML/CSS)
+            document.getElementById('chart-5-dims').innerHTML = res.dimResults.map(d => {
+                const barColor = d.raw < d.mean * 0.75 ? '#DC2626' : d.raw < d.mean ? '#D97706' : '#059669';
+                return `
+                    <div>
+                        <div class="chart-head">
+                            <span>${d.name}</span>
+                            <span style="color:${barColor};">${d.raw} / ${d.max} (${d.pct}%) — المتوسط: ${d.mean}</span>
+                        </div>
+                        <div class="bar-track-rel">
+                            <div class="bar-fill-rtl" style="width:${d.pct}%; background:${barColor};"></div>
+                            <div class="ref-line" style="right:60%;" title="المتوسط النظري (60%)"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Chart 2: Verbal vs Nonverbal with Cutoff & Mean Lines (Pure HTML/CSS)
+            const vPct = Math.round((res.verbal / 45) * 100);
+            const vCutPct = ((20 / 45) * 100).toFixed(1); // 44.4%
+            const nvPct = Math.round((res.nonverbal / 75) * 100);
+            const nvCutPct = ((40 / 75) * 100).toFixed(1); // 53.3%
+
+            document.getElementById('chart-verbal-nonverbal').innerHTML = `
+                <div>
+                    <div class="chart-head">
+                        <span>المقياس اللفظي (المدى 9 – 45)</span>
+                        <span style="color:${res.verbalLow ? 'var(--sc-1)' : 'var(--primary)'};">${res.verbal} / 45 (${vPct}%) — القطع: 20 | المتوسط: 27</span>
+                    </div>
+                    <div class="bar-track-rel">
+                        <div class="bar-fill-rtl" style="width:${vPct}%; background:${res.verbalLow ? '#DC2626' : '#1E40AF'};"></div>
+                        <div class="ref-line cut-line" style="right:${vCutPct}%;" title="نقطة القطع 20"></div>
+                        <div class="ref-line" style="right:60%;" title="المتوسط النظري 27"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="chart-head">
+                        <span>المقياس غير اللفظي (المدى 15 – 75)</span>
+                        <span style="color:${res.nonverbalLow ? 'var(--sc-1)' : 'var(--teal)'};">${res.nonverbal} / 75 (${nvPct}%) — القطع: 40 | المتوسط: 45</span>
+                    </div>
+                    <div class="bar-track-rel">
+                        <div class="bar-fill-rtl" style="width:${nvPct}%; background:${res.nonverbalLow ? '#DC2626' : '#0F766E'};"></div>
+                        <div class="ref-line cut-line" style="right:${nvCutPct}%;" title="نقطة القطع 40"></div>
+                        <div class="ref-line" style="right:60%;" title="المتوسط النظري 45"></div>
+                    </div>
+                </div>
+            `;
+
+            // Chart 3: Rating 1-5 Frequency Table & Mini Bars
+            const diffCount = res.ratingDist[0].count + res.ratingDist[1].count;
+            const avgCount = res.ratingDist[2].count;
+            const okCount = res.ratingDist[3].count + res.ratingDist[4].count;
+
+            document.getElementById('chart-rating-dist').innerHTML = `
+                <table class="clinical-table" style="margin-bottom:10px;">
+                    <thead>
+                        <tr>
+                            <th class="text-right">مستوى التقدير</th>
+                            <th style="width:70px;">التكرار</th>
+                            <th style="width:65px;">النسبة</th>
+                            <th style="width:38%;">التمثيل النسبي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${res.ratingDist.map(r => `
+                            <tr>
+                                <td class="text-right" style="font-weight:700; color:${r.meta.color};">الدرجة (${r.val}) — ${r.meta.label}</td>
+                                <td style="font-weight:700;">${r.count}</td>
+                                <td style="font-weight:700; color:${r.meta.color};">${r.pct}%</td>
+                                <td>
+                                    <div class="freq-bar-row">
+                                        <div class="freq-bar-track">
+                                            <div style="width:${r.pct}%; height:100%; background:${r.meta.color}; border-radius:5px;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                <div class="compare-3-grid">
+                    <div class="compare-card" style="padding:8px; background:var(--sc-1-bg); border-color:var(--sc-1-bd);">
+                        <div class="compare-title" style="color:var(--sc-1);">مستوى صعوبة (1 و 2)</div>
+                        <strong style="color:var(--sc-1); font-size:15px;">${diffCount} فقرة (${Math.round((diffCount / 24) * 100)}%)</strong>
+                    </div>
+                    <div class="compare-card" style="padding:8px; background:var(--sc-3-bg); border-color:var(--sc-3-bd);">
+                        <div class="compare-title" style="color:var(--sc-3);">مستوى متوسط (3)</div>
+                        <strong style="color:var(--sc-3); font-size:15px;">${avgCount} فقرة (${Math.round((avgCount / 24) * 100)}%)</strong>
+                    </div>
+                    <div class="compare-card" style="padding:8px; background:var(--sc-4-bg); border-color:var(--sc-4-bd);">
+                        <div class="compare-title" style="color:var(--sc-4);">سواء / تفوق (4 و 5)</div>
+                        <strong style="color:var(--sc-4); font-size:15px;">${okCount} فقرة (${Math.round((okCount / 24) * 100)}%)</strong>
+                    </div>
+                </div>
+            `;
+
+            // Weaknesses (1 or 2) & Strengths (4 or 5)
+            const weakEl = document.getElementById('weaknesses-list');
+            weakEl.innerHTML = res.weaknesses.length
+                ? res.weaknesses.map(w => `
+                    <div class="sw-item" style="border-right-color:${SCORE_META[w.score].color};">
+                        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:2px;">
+                            <span>${w.id}. ${escapeHtml(w.title)} <span style="color:var(--text-muted); font-weight:600;">(${w.dimName})</span></span>
+                            <span style="color:${SCORE_META[w.score].color};">الدرجة: ${w.score}</span>
+                        </div>
+                        <div style="color:var(--text-body);">${escapeHtml(w.chosenText)}</div>
+                    </div>
+                `).join('')
+                : `<div style="margin-top:8px; font-size:12.5px; color:var(--sc-4); font-weight:700;">لم تُسجّل مهارات في مستوى الصعوبة (الدرجة 1 أو 2).</div>`;
+
+            const strEl = document.getElementById('strengths-list');
+            strEl.innerHTML = res.strengths.length
+                ? res.strengths.map(s => `
+                    <div class="sw-item" style="border-right-color:${SCORE_META[s.score].color};">
+                        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:2px;">
+                            <span>${s.id}. ${escapeHtml(s.title)} <span style="color:var(--text-muted); font-weight:600;">(${s.dimName})</span></span>
+                            <span style="color:${SCORE_META[s.score].color};">الدرجة: ${s.score}</span>
+                        </div>
+                        <div style="color:var(--text-body);">${escapeHtml(s.chosenText)}</div>
+                    </div>
+                `).join('')
+                : `<div style="margin-top:8px; font-size:12.5px; color:var(--text-muted); font-weight:700;">لم تُسجّل مهارات حاصلة على الدرجة (4 أو 5).</div>`;
+
+            // Auto Clinical Notes
+            const notesInput = document.getElementById('clinical-notes-input');
+            if (!state.manualFinalNotes || !notesInput.value.trim()) {
+                notesInput.value = generateClinicalNotes(info, res);
+            }
+            syncPrintNotes();
+
+            // Optional 24-Item Appendix Table
+            document.getElementById('appendix-24-tbody').innerHTML = ALL_ITEMS.map(it => {
+                const sc = state.scores[it.id];
+                const m = SCORE_META[sc];
+                return `
+                    <tr>
+                        <td style="font-weight:700;">${it.id}</td>
+                        <td class="text-right"><strong>${escapeHtml(it.title)}</strong><div style="font-size:10.5px; color:var(--text-muted);">${it.dimName}</div></td>
+                        <td class="text-right">${escapeHtml(it.options[sc - 1])}</td>
+                        <td style="font-weight:700; background:${m.bg}; color:${m.color};">${sc} / 5</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Signatures
+            document.getElementById('sig-examiner').textContent = info.examiner;
+            document.getElementById('sig-date').textContent = info.date;
+        }
+
+        function generateClinicalNotes(info, res) {
+            const weakestDims = [...res.dimResults].sort((a, b) => a.pct - b.pct);
+            const lines = [];
+            lines.push(`التفسير التربوي والإكلينيكي للنتائج:`);
+            lines.push(`بتطبيق مقياس التقدير لمايكل بست للكشف عن حالات صعوبات التعلم على الطالب/الطالبة (${info.name}) في الصف (${info.grade}) بتاريخ (${info.date})، بلغت الدرجة الكلية (${res.total} من 120)، بواقع (${res.verbal} من 45) في المقاييس اللفظية و(${res.nonverbal} من 75) في المقاييس غير اللفظية.`);
+            lines.push(`النتيجة الإجمالية: ${res.verdict.title}.`);
+
+            // Include any examiner dimension notes
+            const notesEntries = res.dimResults.filter(d => d.note);
+            if (notesEntries.length) {
+                lines.push('');
+                lines.push(`ملاحظات الفاحص المسجلة أثناء التطبيق:`);
+                notesEntries.forEach(d => lines.push(`• ${d.name}: ${d.note}`));
+            }
+
+            lines.push('');
+            lines.push(`التوصيات التربوية والعلاجية المقترحة:`);
+            let n = 1;
+            if (!res.totalLow && !res.verbalLow && !res.nonverbalLow && res.total >= 72) {
+                lines.push(`${n++}. يظهر الطالب أداءً طبيعياً مناسباً لعمره وصفه الدراسي؛ يُوصى بالاستمرار في الإثراء التعليمي وتعزيز نقاط القوة الظاهرة.`);
+            } else {
+                if (res.verbalLow || res.dimResults[0].belowMean || res.dimResults[1].belowMean) {
+                    lines.push(`${n++}. الجانب اللفظي (الاستيعاب السمعي واللغة): إدراج جلسات تخاطب وتنمية مهارات لغوية تركز على إثراء المفردات، وتنفيذ التعليمات المتدرجة، وسرد القصص وتنظيم الأفكار، مع دعم الذاكرة السمعية.`);
+                }
+                if (res.dimResults[2].belowMean) {
+                    lines.push(`${n++}. المعرفة العامة: تدريب الطالب عملياً على مفاهيم الوقت والمكان والعلاقات والاتجاهات باستخدام وسائل بصرية وملموسة.`);
+                }
+                if (res.dimResults[3].belowMean) {
+                    lines.push(`${n++}. التناسق الحركي: تطبيق أنشطة تنمية التآزر الحركي العام والتوازن والدقة اليدوية (المهارات الدقيقة) بالتعاون مع أخصائي العلاج الوظيفي أو التربية البدنية.`);
+                }
+                if (res.dimResults[4].belowMean) {
+                    lines.push(`${n++}. السلوك الشخصي والاجتماعي: إعداد خطة تعديل سلوك وتنظيم بيئة صفية داعمة لتحسين الانتباه والتركيز، وإنجاز الواجبات، والمهارات الاجتماعية والتعاون.`);
+                }
+                if (n === 1) {
+                    lines.push(`${n++}. تقديم دعم صفي وقائي موجه نحو أضعف بُعد نسبياً وهو (${weakestDims[0].name}) مع متابعة الأداء الدراسي دورياً.`);
+                }
+            }
+
+            lines.push(`${n++}. تنبيه مهني: يُعد هذا المقياس أداة فرز وكشف مبدئي؛ وفي حال وجود مؤشرات صعوبة تعلم يُوصى باستكمال التقييم النفسي والتربوي الشامل وإجراء فحص حدة السمع والبصر لاستبعاد أي أسباب حسية.`);
+            return lines.join('\n');
+        }
+
+        function regenerateAutoNotes() {
+            const info = getCaseInfo();
+            const res = computeResults();
+            state.manualFinalNotes = false;
+            document.getElementById('clinical-notes-input').value = generateClinicalNotes(info, res);
+            syncPrintNotes();
+            showToast('تمت إعادة توليد التفسير والتوصيات التلقائية', '#0F766E');
+        }
+
+        function syncPrintNotes() {
+            document.getElementById('clinical-notes-print').textContent =
+                document.getElementById('clinical-notes-input').value;
+        }
+
+        function toggleAppendix24(show) {
+            document.getElementById('appendix-24-card').classList.toggle('hidden', !show);
+        }
+
+        function printFinalReport() {
+            syncPrintNotes();
+            window.print();
+        }
+
+        /* ---------------------------------------------------------
+           7. SAVED CASES (localStorage) & DEMO / RESET
+           --------------------------------------------------------- */
+        function getSavedCases() {
+            try { return JSON.parse(localStorage.getItem(CASES_KEY) || '[]'); }
+            catch { return []; }
+        }
+
+        function updateSavedCount() {
+            document.getElementById('saved-count-badge').textContent = getSavedCases().length;
+        }
+
+        function saveCurrentCase() {
+            const info = getCaseInfo();
+            const res = computeResults();
+            const list = getSavedCases();
+
+            list.unshift({
+                id: Date.now(),
+                info,
+                scores: { ...state.scores },
+                dimNotes: { ...state.dimNotes },
+                finalNotes: document.getElementById('clinical-notes-input').value,
+                total: res.total,
+                verbal: res.verbal,
+                nonverbal: res.nonverbal,
+                verdictTitle: res.verdict.title
+            });
+
+            localStorage.setItem(CASES_KEY, JSON.stringify(list));
+            updateSavedCount();
+            showToast(`تم حفظ حالة "${info.name}" محلياً بنجاح`, '#0F766E');
+        }
+
+        function openSavedModal() {
+            const list = getSavedCases();
+            const container = document.getElementById('saved-cases-list');
+
+            if (!list.length) {
+                container.innerHTML = `<div style="text-align:center; padding:28px 10px; color:var(--text-muted); font-size:13.5px; font-weight:700;">لا توجد حالات محفوظة حالياً</div>`;
+            } else {
+                container.innerHTML = list.map(c => `
+                    <div class="saved-card">
+                        <div style="margin-bottom:8px;">
+                            <div style="font-size:14px; font-weight:700;">${escapeHtml(c.info.name)}</div>
+                            <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(c.info.date)} • الكلية: <strong>${c.total}/120</strong> (لفظي: ${c.verbal} | غير لفظي: ${c.nonverbal})</div>
+                        </div>
+                        <div class="actions-group">
+                            <button type="button" class="btn btn-primary" style="flex:1; min-height:36px; padding:6px 10px; font-size:12px;" onclick="loadSavedCase(${c.id})">استرجاع</button>
+                            <button type="button" class="btn btn-danger-outline" style="min-height:36px; padding:6px 12px; font-size:12px;" onclick="deleteSavedCase(${c.id})">حذف</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('saved-modal').classList.remove('hidden');
+        }
+
+        function closeSavedModal() {
+            document.getElementById('saved-modal').classList.add('hidden');
+        }
+
+        function loadSavedCase(id) {
+            const rec = getSavedCases().find(c => c.id === id);
+            if (!rec) return;
+
+            document.getElementById('st-name').value = rec.info.name === 'غير محدد' ? '' : rec.info.name;
+            setGender(rec.info.gender === 'غير محدد' ? '' : rec.info.gender);
+            document.getElementById('st-age').value = rec.info.ageRaw || '';
+            document.getElementById('st-grade').value = rec.info.grade === 'غير محدد' ? '' : rec.info.grade;
+            document.getElementById('st-school').value = rec.info.school === 'غير محدد' ? '' : rec.info.school;
+            document.getElementById('st-teacher').value = rec.info.teacher === 'غير محدد' ? '' : rec.info.teacher;
+            document.getElementById('st-examiner').value = rec.info.examiner || 'أخصائي التخاطب عمرو الجمل';
+            document.getElementById('st-date').value = rec.info.date;
+
+            state.scores = { ...(rec.scores || {}) };
+            state.dimNotes = { ...(rec.dimNotes || {}) };
+            document.getElementById('clinical-notes-input').value = rec.finalNotes || '';
+            state.manualFinalNotes = Boolean(rec.finalNotes);
+
+            closeSavedModal();
+            showToast(`تم استرجاع حالة "${rec.info.name}"`, '#1E40AF');
+            goToStep(3);
+        }
+
+        function deleteSavedCase(id) {
+            const updated = getSavedCases().filter(c => c.id !== id);
+            localStorage.setItem(CASES_KEY, JSON.stringify(updated));
+            updateSavedCount();
+            openSavedModal();
+            showToast('تم حذف الحالة');
+        }
+
+        function fillDemoCase(type) {
+            document.getElementById('st-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('st-examiner').value = 'أخصائي التخاطب عمرو الجمل';
+            document.getElementById('st-school').value = 'مدرسة الأمل الابتدائية';
+            document.getElementById('st-teacher').value = 'معلم الصف الثالث';
+            document.getElementById('st-grade').value = 'الصف الثالث الابتدائي';
+            document.getElementById('st-age').value = '9';
+            setGender('ذكر');
+
+            let pattern;
+            if (type === 'ld') {
+                document.getElementById('st-name').value = 'عمر محمود حسن (حالة تجريبية)';
+                // Verbal = 17 (< 20), Nonverbal = 36 (< 40), Total = 53 (< 65)
+                pattern = [2, 2, 2, 1,  2, 2, 2, 2, 2,  2, 3, 2, 2,  3, 3, 2,  3, 1, 2, 2, 3, 2, 2, 4];
+                state.dimNotes = {
+                    auditory: 'يحتاج إلى تكرار التعليمات الشفهية أكثر من مرة.',
+                    social: 'تشتت ملحوظ أثناء الشرح وتأخر في إنجاز الواجبات.'
+                };
+            } else {
+                document.getElementById('st-name').value = 'آدم طارق علي (حالة تجريبية)';
+                // Verbal = 33, Nonverbal = 55, Total = 88 (>= 72)
+                pattern = [4, 3, 4, 4,  4, 3, 4, 3, 4,  4, 4, 3, 4,  3, 4, 4,  4, 4, 3, 4, 4, 4, 3, 3];
+                state.dimNotes = {};
+            }
+
+            ALL_ITEMS.forEach((it, idx) => {
+                state.scores[it.id] = pattern[idx];
+            });
+            state.manualFinalNotes = false;
+
+            showToast(type === 'ld' ? 'تمت التعبئة التجريبية (حالة صعوبة تعلم)' : 'تمت التعبئة التجريبية (حالة طبيعية)', '#0F766E');
+            goToStep(3);
+        }
+
+        function startNewCase() {
+            ['st-name', 'st-age', 'st-grade', 'st-school', 'st-teacher'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('st-examiner').value = 'أخصائي التخاطب عمرو الجمل';
+            document.getElementById('st-date').value = new Date().toISOString().split('T')[0];
+            setGender('');
+            state.scores = {};
+            state.dimNotes = {};
+            state.currentDimIdx = 0;
+            state.currentItemIdx = 0;
+            state.manualFinalNotes = false;
+            showToast('تم بدء حالة جديدة');
+            goToStep(1);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+    </script>
+</body>
+</html>
